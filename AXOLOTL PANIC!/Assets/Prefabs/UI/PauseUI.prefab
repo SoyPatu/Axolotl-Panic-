@@ -243,8 +243,9 @@ MonoBehaviour:
   _hideEase: 26
   _isShowing: 0
   _pauseButton: {fileID: 0}
-  _resumeButton: {fileID: 0}
-  _quitButton: {fileID: 0}
+  _resumeButton: {fileID: 1206870540512438983}
+  _quitButton: {fileID: 5925389968482776984}
+  bulletSpawner: {fileID: 0}
 --- !u!1 &2824624660230621365
 GameObject:
   m_ObjectHideFlags: 0

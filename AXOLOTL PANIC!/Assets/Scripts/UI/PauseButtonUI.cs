@@ -1,5 +1,6 @@
+
 using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 using TMPro;
 
 public class PauseButtonUI : UIWindow
@@ -8,30 +9,32 @@ public class PauseButtonUI : UIWindow
 
     public TextMeshProUGUI cronometro;
 
-    private float tiempo = 0f;
-    private bool temporizadorActivo = true;
+    private Contador contador;
+
+    void Start()
+    {
+        // Obtener el contador real
+        if (BulletSpawner.Instance != null)
+        {
+            contador = BulletSpawner.Instance.contador;
+        }
+        else
+        {
+            Debug.LogError("No se encontro BulletSpawner.");
+        }
+    }
 
     void Update()
     {
-        ActualizarTemporizador();
-        ImprimirCronometro();
-    }
+        if (contador == null) return;
 
-    public void ActualizarTemporizador()
-    {
-        if (GameManager.Instance != null && GameManager.Instance.EstaMuerto())
-        {
-            temporizadorActivo = false;
-        }
+        // Mostrar el mismo tiempo que utiliza GameOver
+        float tiempo = contador.TiempoFinal;
 
-        if (temporizadorActivo)
-        {
-            tiempo += Time.deltaTime;
-        }
-    }
+        // Si sigue jugando, obtener el tiempo actual
+        // Para ello utilizaremos una propiedad del Contador.
+        tiempo = contador.TiempoActual;
 
-    public void ImprimirCronometro()
-    {
         int minutos = Mathf.FloorToInt(tiempo / 60);
         int segundos = Mathf.FloorToInt(tiempo % 60);
 

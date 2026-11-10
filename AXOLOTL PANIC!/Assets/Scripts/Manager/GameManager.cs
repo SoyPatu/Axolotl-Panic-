@@ -6,7 +6,6 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     public Contador contador;
-    private GameOverUI gameOverUI;
 
     private bool gameOver = false;
 
@@ -33,8 +32,6 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-       
-
         if (UIManager.Instance == null)
         {
             Debug.LogError("ERROR: UIManager.Instance es NULL");
@@ -43,10 +40,26 @@ public class GameManager : MonoBehaviour
 
         gameOver = true;
 
+        // Detener cronómetro
         contador.Detener();
 
+        // Obtener tiempo final
+        float tiempoFinal = contador.TiempoFinal;
+
+        // Mostrar ventana Game Over
         UIManager.Instance.ShowWindow("GameOverUI");
 
+        // Enviar resultado al GameOverUI
+        if (GameOverUI.Instance != null)
+        {
+            GameOverUI.Instance.MostrarResultado(tiempoFinal);
+        }
+        else
+        {
+            Debug.LogError("ERROR: GameOverUI.Instance es NULL");
+        }
+
+        // Pausar juego
         Time.timeScale = 0f;
 
         Debug.Log("Game Over ejecutado correctamente");

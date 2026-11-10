@@ -5,44 +5,39 @@ using TMPro;
 
 public class GameOverUI : UIWindow
 {
-    private Contador contador;
+    public static GameOverUI Instance { get; private set; }
 
     public TextMeshProUGUI resultado;
     public TextMeshProUGUI highScoreText;
 
-
-    public void MostrarResultado()
+    private void Awake()
     {
-        if (contador == null)
-        {
-            Debug.LogError("No se asignó el Contador");
-            return;
-        }
+        Instance = this;
+    }
 
-        float tiempo = contador.TiempoFinal;
-
+    public void MostrarResultado(float tiempo)
+    {
         Debug.Log("MostrarResultado ejecutado. Tiempo: " + tiempo);
 
         int minutos = Mathf.FloorToInt(tiempo / 60);
         int segundos = Mathf.FloorToInt(tiempo % 60);
 
-        resultado.text = minutos.ToString("00") + ":" +
-                         segundos.ToString("00");
+        resultado.text = minutos.ToString("00") + ":" +segundos.ToString("00");
 
-        GuardarHighScore();
+        GuardarHighScore(tiempo);
         MostrarHighScore();
     }
 
-
-    public void GuardarHighScore()
+    public void GuardarHighScore(float tiempoActual)
     {
-        float tiempoActual = contador.TiempoFinal;
         float highScore = PlayerPrefs.GetFloat("HighScore", 0f);
 
         if (tiempoActual > highScore)
         {
             PlayerPrefs.SetFloat("HighScore", tiempoActual);
             PlayerPrefs.Save();
+
+            Debug.Log("¡NUEVO HIGH SCORE!");
         }
     }
 
@@ -50,8 +45,7 @@ public class GameOverUI : UIWindow
     {
         float highScore = PlayerPrefs.GetFloat("HighScore", 0f);
 
-        highScoreText.text = "HIGH SCORE: " +
-                             FormatoTiempo(highScore);
+        highScoreText.text = FormatoTiempo(highScore);
     }
 
     private string FormatoTiempo(float tiempo)
@@ -59,21 +53,24 @@ public class GameOverUI : UIWindow
         int minutos = Mathf.FloorToInt(tiempo / 60);
         int segundos = Mathf.FloorToInt(tiempo % 60);
 
-        return minutos.ToString("00") + ":" +
-               segundos.ToString("00");
+        return minutos.ToString("00") + ":" +segundos.ToString("00");
     }
 
     public void OnTryAgainButtonClicked(int escena)
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(escena);
+
         UIManager.Instance.HideWindow("GameOverUI");
+
+        SceneManager.LoadScene(escena);
     }
 
     public void OnMenuButtonClicked(int escena)
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(escena);
+
         UIManager.Instance.HideWindow("GameOverUI");
+
+        SceneManager.LoadScene(escena);
     }
 }

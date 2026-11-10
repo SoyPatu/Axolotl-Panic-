@@ -159,6 +159,9 @@ MonoBehaviour:
   _showEase: 27
   _hideEase: 26
   _isShowing: 0
+  _pauseButton: {fileID: 2997447596309529898}
+  cronometro: {fileID: 3994773246061411443}
+  countdownTime: 3
 --- !u!1 &6916747179223277928
 GameObject:
   m_ObjectHideFlags: 0
