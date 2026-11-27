@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using Dino.Utility.Audio;
 
 public class BulletSpawner : MonoBehaviour
 {
@@ -68,6 +69,7 @@ public class BulletSpawner : MonoBehaviour
         StartCoroutine(Countdown());
     }
 
+
     IEnumerator Countdown()
     {
         float tiempo = countdownTime;
@@ -76,24 +78,26 @@ public class BulletSpawner : MonoBehaviour
         {
             countdownText.text = Mathf.CeilToInt(tiempo).ToString();
 
+            AudioManager.Instance.PlaySound("Contador_321");
+
             yield return new WaitForSeconds(1f);
 
             tiempo--;
         }
 
-        countdownText.text = "A JUGAR";
+        AudioManager.Instance.PlaySound("Contador_Ajugar");
+        countdownText.text = "GO!";
+
 
         yield return new WaitForSeconds(0.5f);
 
-        // Ocultar Canvas
         countdownCanvas.SetActive(false);
 
-        // Iniciar cronómetro
         contador.Iniciar();
 
-        // Comenzar aparición de proyectiles
         spawnCoroutine = StartCoroutine(SpawnContinuously());
     }
+
 
     IEnumerator SpawnContinuously()
     {
@@ -115,6 +119,11 @@ public class BulletSpawner : MonoBehaviour
                         spawn.position,
                         spawn.rotation
                     );
+                    // Reproducir sonido al aparecer la bala
+                    if (AudioManager.Instance != null)
+                    {
+                        AudioManager.Instance.PlaySound("Bullet");
+                    }
                 }
             }
 
@@ -129,6 +138,8 @@ public class BulletSpawner : MonoBehaviour
         StartCoroutine(CountdownResume());
     }
 
+
+
     IEnumerator CountdownResume()
     {
         float tiempo = countdownTime;
@@ -138,18 +149,30 @@ public class BulletSpawner : MonoBehaviour
         while (tiempo > 0)
         {
             countdownText.text = Mathf.CeilToInt(tiempo).ToString();
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlaySound("Contador_321");
+            }
 
             yield return new WaitForSecondsRealtime(1f);
 
             tiempo--;
         }
 
-        countdownText.text = "A JUGAR";
+        countdownText.text = "GO!";
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySound("Contador_Ajugar");
+        }
 
         yield return new WaitForSecondsRealtime(0.5f);
 
         countdownCanvas.SetActive(false);
 
+        // ¡Reanudar el juego!
         Time.timeScale = 1f;
     }
+
+
 }

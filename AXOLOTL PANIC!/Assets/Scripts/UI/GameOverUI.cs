@@ -1,7 +1,8 @@
 
+using Dino.Utility.Audio;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using TMPro;
 
 public class GameOverUI : UIWindow
 {
@@ -13,6 +14,14 @@ public class GameOverUI : UIWindow
     private void Awake()
     {
         Instance = this;
+    }
+
+    private void ReproducirClick()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySound("Button");
+        }
     }
 
     public void MostrarResultado(float tiempo)
@@ -58,8 +67,9 @@ public class GameOverUI : UIWindow
 
     public void OnTryAgainButtonClicked(int escena)
     {
+        ReproducirClick();
         Time.timeScale = 1f;
-
+       
         UIManager.Instance.HideWindow("GameOverUI");
 
         SceneManager.LoadScene(escena);
@@ -67,8 +77,9 @@ public class GameOverUI : UIWindow
 
     public void OnMenuButtonClicked(int escena)
     {
+        ReproducirClick();
         Time.timeScale = 1f;
-
+        
         UIManager.Instance.HideWindow("GameOverUI");
 
         SceneManager.LoadScene(escena);

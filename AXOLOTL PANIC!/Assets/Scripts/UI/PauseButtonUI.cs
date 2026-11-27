@@ -1,7 +1,8 @@
 
+using Dino.Utility.Audio;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 public class PauseButtonUI : UIWindow
 {
@@ -10,7 +11,13 @@ public class PauseButtonUI : UIWindow
     public TextMeshProUGUI cronometro;
 
     private Contador contador;
-
+    private void ReproducirClick()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySound("Button");
+        }
+    }
     void Start()
     {
         // Obtener el contador real
@@ -44,7 +51,7 @@ public class PauseButtonUI : UIWindow
     public void Pausa()
     {
         Time.timeScale = 0f;
-
+        ReproducirClick();
         UIManager.Instance.ShowWindow("PauseUI");
         UIManager.Instance.HideWindow("PauseButtonUI");
     }

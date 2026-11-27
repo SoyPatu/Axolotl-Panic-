@@ -31,3 +31,33 @@ MonoBehaviour:
     volume: 1
     pitch: 1
     audioType: 0
+  - name: Contador_321
+    clip: {fileID: 8300000, guid: fc11019c5f546ec4997fd54907faa1dd, type: 3}
+    loop: 0
+    volume: 1
+    pitch: 1
+    audioType: 1
+  - name: Contador_Ajugar
+    clip: {fileID: 8300000, guid: b0b8b2280e6f7a6499a0abbb36a05ecf, type: 3}
+    loop: 0
+    volume: 1
+    pitch: 1
+    audioType: 1
+  - name: GameOverSound
+    clip: {fileID: 8300000, guid: 4b38b382f42ba894fb43dcf4a161aa0f, type: 3}
+    loop: 0
+    volume: 1
+    pitch: 1
+    audioType: 0
+  - name: Bullet
+    clip: {fileID: 8300000, guid: 05c0c6582d24aab4c94b64bfe339f755, type: 3}
+    loop: 0
+    volume: 1
+    pitch: 1
+    audioType: 1
+  - name: Button
+    clip: {fileID: 8300000, guid: dfcaed21cbf8fcd43b9a6fda47deb9d4, type: 3}
+    loop: 0
+    volume: 1
+    pitch: 1
+    audioType: 1

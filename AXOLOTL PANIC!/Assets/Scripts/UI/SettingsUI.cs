@@ -11,7 +11,13 @@ public class SettingsUI : UIWindow
     [SerializeField] private Slider _volumeMusicSlider;
 
     public Button _returnButton;
-
+    private void ReproducirClick()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySound("Button");
+        }
+    }
     public override void Initialize()
     {
         base.Initialize();
@@ -99,6 +105,7 @@ public class SettingsUI : UIWindow
     public void OnReturnButtonClicked()
     {
         Debug.Log("Return button clicked");
+        ReproducirClick();
 
         if (UIManager.Instance != null)
         {

@@ -1,4 +1,6 @@
+
 using UnityEngine;
+using Dino.Utility.Audio;
 
 public class Player : MonoBehaviour
 {
@@ -34,6 +36,11 @@ public class Player : MonoBehaviour
         if (collision.CompareTag("Bullet"))
         {
             muerto = true;
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlaySound("GameOverSound");
+            }
 
             GameManager.Instance.PlayerDied();
 
